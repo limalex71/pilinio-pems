@@ -16,6 +16,60 @@ USERS_FILE = 'users_db.csv'
 
 # --- 1. BACKEND FUNCTIONS ---
 
+def inject_custom_css():
+    st.markdown("""
+        <style>
+        /* GLOBAL: Increase base font size slightly for better readability on mobile */
+        html, body, [class*="css"]  {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* BUTTONS: Make them full width on mobile-sized screens & taller for touch */
+        .stButton > button {
+            width: 100%;
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        /* INPUTS: Increase height of text inputs, number inputs, select boxes for easier tapping */
+        .stTextInput > div > div > input, 
+        .stNumberInput > div > div > input,
+        .stSelectbox > div > div > div {
+            min-height: 50px;
+            font-size: 1rem;
+        }
+        
+        /* DATA ENTRY FORMS: Add spacing between rows */
+        .stForm > div {
+            gap: 1.5rem;
+        }
+        
+        /* DATAFRAMES: Ensure horizontal scroll on mobile */
+        .stDataFrame {
+            overflow-x: auto;
+        }
+        
+        /* METRICS: Ensure they don't break layout on super small screens */
+        [data-testid="stMetric"] {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            text-align: center;
+        }
+        /* Dark mode adjustment for metrics */
+        @media (prefers-color-scheme: dark) {
+            [data-testid="stMetric"] {
+                background-color: #262730;
+                border: 1px solid #494b55;
+            }
+        }
+        </style>
+    """, unsafe_allow_html=True)
+
 def load_data(file_path, columns):
     if not os.path.exists(file_path):
         df = pd.DataFrame(columns=columns)
@@ -85,6 +139,7 @@ def create_invoice_pdf(invoice_id, date, buyer, item, qty, price, total):
 # --- 2. AUTHENTICATION ---
 
 def login():
+    inject_custom_css()
     st.title("🔐 PEMS Login")
     
     # Ensure users file exists
@@ -119,6 +174,7 @@ def logout():
 # --- 3. MAIN APP WRAPPER ---
 
 def main_app():
+    inject_custom_css()
     st.sidebar.title(f"👤 {st.session_state['username']} ({st.session_state['role']})")
     if st.sidebar.button("Logout"):
         logout()
@@ -199,7 +255,8 @@ def main_app():
             st.warning("Please add farmers first.")
         else:
             with st.form("receiving_form"):
-                st.caption("💡 **Pro Tip:** Press **Tab** to navigate fields and **Cmd+Enter** (Mac) / **Ctrl+Enter** (Win) to submit.")
+                with st.expander("💡 View Tips", expanded=False):
+                    st.caption("Press **Tab** to navigate fields and **Cmd+Enter** (Mac) / **Ctrl+Enter** (Win) to submit.")
                 
                 # Row 1: Selection
                 c1, c2 = st.columns(2)
@@ -363,7 +420,8 @@ def main_app():
         st.markdown("### 🛒 Log New Sale")
         
         with st.form("sales_form"):
-            st.caption("💡 **Pro Tip:** System will auto-calculate price and check inventory levels.")
+            with st.expander("💡 View Tips", expanded=False):
+                st.caption("System will auto-calculate price and check inventory levels.")
             
             c1, c2 = st.columns(2)
             
