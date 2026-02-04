@@ -1,0 +1,3 @@
+Invoice_ID,Date,Buyer_Name,Product_Type,Quantity,Total_Amount,Payment_Term
+INV-20260204-005214,2026-02-04,Deloverges,Dried Leaves (Bulk - 15kg),3,9450,COD (Cash on Delivery)
+INV-20260204-005525,2026-02-04,Deloverges,Dried Leaves (Bulk - 15kg),1,3150,COD (Cash on Delivery)

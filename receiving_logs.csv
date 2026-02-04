@@ -1,0 +1,10 @@
+Date,Farmer,Variety,Weight_Kg,Quality_Status,Yellowing_Pct,Notes
+2026-02-03 23:40:31,farmer1 ,Tinahig,0.0,ACCEPTED,2.0,
+2026-02-03 23:40:38,farmer1 ,Tinahig,0.0,REJECTED,40.0,
+2026-02-03 23:40:56,farmer1 ,Tinahig,400.0,ACCEPTED,9.0,
+2026-02-03 23:40:59,farmer1 ,Tinahig,400.0,ACCEPTED,9.0,
+2026-02-03 23:41:04,farmer1 ,Tinahig,400.0,ACCEPTED,9.0,
+2026-02-03 23:45:00,farmer1 ,Tinahig,34.0,ACCEPTED,3.0,
+2026-02-03 23:49:01,farmer1 ,Tinahig,34.0,ACCEPTED,3.0,"dhfsdg
+"
+2026-02-03 23:53:13,farmer2,Tinahig,368.0,ACCEPTED,3.0,asd

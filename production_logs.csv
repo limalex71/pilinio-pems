@@ -1,0 +1,2 @@
+Batch_ID,Date,Fresh_Input_Kg,Dried_Output_Kg,Recovery_Rate,Status,Temp_C,Moisture_Pct
+BATCH-20260204-0051,2026-02-04,234.0,100.0,42.73504273504273,PASSED,60.0,10.0
